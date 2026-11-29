@@ -5,6 +5,9 @@
   "version": "1.1.1",
   "author": "atsokolas",
   "license": "MIT",
+  "requires": {
+    "omarchy": ">=4.5"
+  },
   "description": "The weather, drawn in your theme — a sky that moves, a forecast in a sentence, and the next 24 hours at a glance.",
   "kinds": [
     "service",
