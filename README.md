@@ -28,6 +28,8 @@ A small sky on the bar beside the temperature. When rain is on its way, the bar 
 
 ## Install
 
+Isobar needs Omarchy 4.5 or later: its translations are read through `Commons.Translations`, which earlier versions do not have.
+
 ```bash
 omarchy plugin add https://github.com/atsokolas/omarchy-isobar-plugin
 ```
@@ -104,7 +106,7 @@ Change these on the widget's `shell.json` entry or on the panel's settings page.
 
 ## Languages
 
-Isobar follows the language picked under Setup > Language, the way Omarchy's own panels do, and switches with it live. It ships in all 50 of Omarchy's languages, right-to-left ones mirrored. Clocks follow the same language: 24-hour where it is usual, am and pm where it isn't.
+Isobar follows the language picked under Setup > Language, the way Omarchy's own panels do, and switches with it live. It ships in all 50 of Omarchy's languages, right-to-left ones mirrored. Dates and weekdays follow the same language; the clock follows your time locale (`LC_TIME`), so it stays 24-hour or am and pm whatever language you pick.
 
 Every word lives in `i18n/`, one flat JSON catalog per Omarchy language code (`en.json`, `uk.json`, `pt-BR.json`), read through the shell's `Commons.Translations`. A word missing from a translation falls back to English, so a catalog can start small. To add a language, copy `en.json` to `<code>.json` and translate the values:
 

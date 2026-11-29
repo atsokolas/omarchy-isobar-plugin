@@ -51,11 +51,14 @@ Item {
     directory: String(Qt.resolvedUrl("i18n")).replace(/^[a-z]+:\/\//, "")
     function number(value, decimals) { return I18n.formatNumber(value, decimals) }
   }
-  // Clocks follow the same language, not the locale the shell started in.
+  // Dates and weekdays follow the same language, not the locale the shell
+  // started in.
   readonly property var formatLocale: Qt.locale(I18n.formatLocale)
 
+  // The 12- or 24-hour clock is a habit, not a language: it follows the time
+  // locale (LC_TIME), so English with en_GB or de_DE keeps its 24-hour clock.
   // Qt spells AM/PM as "a" or "AP" depending on version; either means 12h.
-  readonly property bool use24: !/a/i.test(formatLocale.timeFormat(Locale.ShortFormat).replace(/'[^']*'/g, ""))
+  readonly property bool use24: !/a/i.test(Qt.locale().timeFormat(Locale.ShortFormat).replace(/'[^']*'/g, ""))
   readonly property bool imperial: Model.shouldUseImperial(unit, Qt.locale().name, ipLocation ? ipLocation.country : "")
 
   // ---- Location ------------------------------------------------------------
