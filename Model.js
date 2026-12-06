@@ -442,7 +442,7 @@ function geocodeQuery(text, language) {
   return GEOCODE_URL + "?name=" + encodeURIComponent(trim(text)) + "&count=6&language=" + lang + "&format=json"
 }
 
-var USER_AGENT = "omarchy-isobar/1.1.1 (github.com/atsokolas/omarchy-isobar-plugin)"
+var USER_AGENT = "omarchy-isobar/1.2.0 (github.com/atsokolas/omarchy-isobar-plugin)"
 
 // Every answer has a ceiling, about fifty times the size of a real one, so a
 // wrong or hostile server can't fill the shell's memory. --max-filesize stops
